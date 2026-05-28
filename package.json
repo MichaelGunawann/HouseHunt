@@ -1,0 +1,18 @@
+{
+  "name": "househunt",
+  "version": "1.0.0",
+  "description": "HouseHunt adalah project capstone MERN untuk aplikasi sewa rumah.",
+  "main": "index.js",
+  "scripts": {
+    "setup": "npm --prefix backend install",
+    "install:backend": "npm --prefix backend install",
+    "start": "npm --prefix backend start",
+    "dev": "npm --prefix backend run dev",
+    "seed:admin": "npm --prefix backend run seed:admin",
+    "test": "echo \"Error: no test specified\" && exit 1"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "type": "commonjs"
+}
