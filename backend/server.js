@@ -5,6 +5,7 @@ const cors = require('cors');
 const connectDB = require('./config/db');
 const authRoutes = require('./routes/authRoutes');
 const adminRoutes = require('./routes/adminRoutes');
+const propertyRoutes = require('./routes/propertyRoutes');
 const protectedRoutes = require('./routes/protectedRoutes');
 
 const app = express();
@@ -21,6 +22,7 @@ app.get('/', (req, res) => {
 
 app.use('/api/auth', authRoutes);
 app.use('/api/admin', adminRoutes);
+app.use('/api/properties', propertyRoutes);
 app.use('/api/protected', protectedRoutes);
 
 app.use((req, res) => {

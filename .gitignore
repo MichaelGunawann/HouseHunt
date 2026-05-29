@@ -1,5 +1,6 @@
 node_modules/
 npm-cache/
 verify-dir/
+mongo-data/
 .env
 *.log

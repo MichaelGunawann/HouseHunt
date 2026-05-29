@@ -23,7 +23,12 @@ const seedAdmin = async () => {
     const existingAdmin = await User.findOne({ email });
 
     if (existingAdmin) {
-      console.log('Admin already exists:', email);
+      existingAdmin.name = name;
+      existingAdmin.password = password;
+      existingAdmin.role = 'admin';
+      existingAdmin.ownerStatus = 'none';
+      await existingAdmin.save();
+      console.log('Admin updated:', email);
       return;
     }
 
