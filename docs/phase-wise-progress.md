@@ -59,10 +59,28 @@ Payment proof upload
 Owner confirm payment
 Property status available reserved booked
 
+Phase 5 Support ticket and admin API
+
+Status done
+
+Yang dibuat
+
+SupportTicket model
+User create support ticket
+User ticket history
+Admin ticket list
+Admin update ticket status
+Admin reply ticket
+Admin dashboard summary
+Admin booking overview
+
 Next phase
 
 Rencana berikutnya
 
-Support ticket
-Admin dashboard API
-Booking history untuk admin
+Frontend core pages
+Login dan register page
+Property list page
+Owner property page
+Booking page
+Dokumentasi final

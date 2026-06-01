@@ -39,6 +39,15 @@ Payment proof upload
 Owner confirm payment
 Property status flow
 
+Day 5
+
+Support ticket
+Admin support ticket list
+Admin update support ticket status
+Admin reply support ticket
+Admin dashboard summary
+Admin booking overview
+
 Cara jalanin dari folder utama
 
 npm run setup
@@ -179,3 +188,54 @@ Status flow
 Property awalnya available
 Setelah owner approve booking property jadi reserved
 Setelah owner confirm payment property jadi booked
+
+Support ticket
+
+User membuat support ticket
+
+POST /api/support-tickets
+
+Contoh body
+
+subject Masalah booking
+message Saya ingin bertanya tentang booking saya
+category booking
+
+User melihat ticket miliknya
+
+GET /api/support-tickets/my
+
+Admin melihat semua ticket
+
+GET /api/support-tickets/admin
+
+Admin filter ticket
+
+GET /api/support-tickets/admin?status=open
+GET /api/support-tickets/admin?category=payment
+
+Admin update status ticket
+
+PATCH /api/support-tickets/id ticket/status
+
+Contoh body
+
+status in_progress
+
+Admin reply ticket
+
+PATCH /api/support-tickets/id ticket/reply
+
+Contoh body
+
+adminReply Terima kasih, ticket sedang kami cek
+status resolved
+
+Admin dashboard
+
+GET /api/admin/dashboard
+
+Admin booking overview
+
+GET /api/admin/bookings
+GET /api/admin/bookings?status=pending

@@ -9,6 +9,7 @@ const adminRoutes = require('./routes/adminRoutes');
 const bookingRoutes = require('./routes/bookingRoutes');
 const propertyRoutes = require('./routes/propertyRoutes');
 const protectedRoutes = require('./routes/protectedRoutes');
+const supportTicketRoutes = require('./routes/supportTicketRoutes');
 
 const app = express();
 const PORT = process.env.PORT || 5000;
@@ -28,6 +29,7 @@ app.use('/api/admin', adminRoutes);
 app.use('/api/bookings', bookingRoutes);
 app.use('/api/properties', propertyRoutes);
 app.use('/api/protected', protectedRoutes);
+app.use('/api/support-tickets', supportTicketRoutes);
 
 app.use((req, res) => {
   res.status(404).json({ message: 'Route not found.' });

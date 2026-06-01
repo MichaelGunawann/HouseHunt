@@ -42,6 +42,15 @@ Renter bisa upload bukti pembayaran
 Owner bisa confirm payment
 Property status berubah dari available ke reserved lalu booked
 
+Day 5
+
+Support ticket untuk user
+Admin bisa lihat semua support ticket
+Admin bisa update status ticket
+Admin bisa reply ticket
+Admin dashboard summary
+Admin booking overview
+
 Cara jalanin backend
 
 Dari folder utama jalankan perintah ini
