@@ -2,7 +2,7 @@ HouseHunt
 
 HouseHunt adalah project capstone MERN untuk aplikasi sewa rumah.
 
-Project ini dibuat bertahap per hari supaya fiturnya tidak numpuk sekaligus.
+
 
 Progress
 
@@ -24,6 +24,23 @@ Owner bisa lihat property miliknya sendiri
 Owner bisa edit dan hapus property miliknya
 Public bisa lihat list property yang available
 Filter sederhana berdasarkan city, price, dan property type
+
+Day 3
+
+Upload gambar property
+Upload gambar virtual tour
+File gambar disimpan di folder uploads
+URL gambar disimpan ke database property
+Gambar bisa dilihat lewat route public uploads
+
+Day 4
+
+Booking request untuk renter
+Owner bisa lihat booking untuk property miliknya
+Owner bisa approve atau reject booking
+Renter bisa upload bukti pembayaran
+Owner bisa confirm payment
+Property status berubah dari available ke reserved lalu booked
 
 Cara jalanin backend
 

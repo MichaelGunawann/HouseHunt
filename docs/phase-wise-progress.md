@@ -29,10 +29,40 @@ Owner update property
 Owner delete property
 Filter property sederhana
 
+Phase 3 Property image and virtual tour
+
+Status done
+
+Yang dibuat
+
+Upload gambar property
+Upload gambar virtual tour
+Multer middleware
+Static route untuk folder uploads
+Field images di property
+Field virtualTourImages di property
+Validasi file agar hanya gambar yang diterima
+
+Phase 4 Booking and payment backend
+
+Status done
+
+Yang dibuat
+
+Booking model
+Renter booking request
+Renter booking history
+Owner booking list
+Owner approve booking
+Owner reject booking
+Payment proof upload
+Owner confirm payment
+Property status available reserved booked
+
 Next phase
 
 Rencana berikutnya
 
-Upload gambar property dengan multer
-Gallery untuk virtual room tour
-Renter search yang lebih lengkap
+Support ticket
+Admin dashboard API
+Booking history untuk admin

@@ -20,6 +20,25 @@ Public property list
 Public property detail
 Filter property sederhana
 
+Day 3
+
+Upload gambar property
+Upload gambar virtual tour
+Gambar property memakai field images
+Gambar virtual tour memakai field tourImages
+File gambar disimpan di backend uploads
+URL gambar ikut muncul di data property
+
+Day 4
+
+Booking request untuk renter
+Owner booking list
+Owner approve booking
+Owner reject booking
+Payment proof upload
+Owner confirm payment
+Property status flow
+
 Cara jalanin dari folder utama
 
 npm run setup
@@ -79,6 +98,8 @@ GET /api/properties/my
 POST /api/properties
 PUT /api/properties/id property
 DELETE /api/properties/id property
+POST /api/properties/id property/images
+POST /api/properties/id property/virtual-tour
 
 Contoh body create property
 
@@ -91,3 +112,70 @@ propertyType house
 bedrooms 2
 bathrooms 1
 amenities wifi, parking
+
+Upload gambar property
+
+Method POST
+Route /api/properties/id property/images
+Auth pakai owner token
+Body pakai form data
+Field name images
+Tipe field file
+Bisa upload maksimal 5 gambar
+
+Upload virtual tour
+
+Method POST
+Route /api/properties/id property/virtual-tour
+Auth pakai owner token
+Body pakai form data
+Field name tourImages
+Tipe field file
+Bisa upload maksimal 10 gambar
+
+Booking
+
+Renter membuat booking request
+
+POST /api/bookings
+
+Contoh body
+
+propertyId id property
+startDate 2026-06-01
+endDate 2026-06-10
+message Saya ingin booking rumah ini
+
+Renter melihat booking miliknya
+
+GET /api/bookings/my
+
+Owner melihat booking untuk property miliknya
+
+GET /api/bookings/owner
+
+Owner approve booking
+
+PATCH /api/bookings/id booking/approve
+
+Owner reject booking
+
+PATCH /api/bookings/id booking/reject
+
+Renter upload bukti pembayaran
+
+POST /api/bookings/id booking/payment-proof
+Body pakai form data
+Field name paymentProof
+Tipe field file
+Bisa upload gambar atau PDF
+
+Owner confirm payment
+
+PATCH /api/bookings/id booking/confirm-payment
+
+Status flow
+
+Property awalnya available
+Setelah owner approve booking property jadi reserved
+Setelah owner confirm payment property jadi booked

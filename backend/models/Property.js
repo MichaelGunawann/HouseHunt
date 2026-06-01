@@ -51,6 +51,26 @@ const propertySchema = new mongoose.Schema(
       type: [String],
       default: []
     },
+    images: [
+      {
+        url: String,
+        fileName: String,
+        uploadedAt: {
+          type: Date,
+          default: Date.now
+        }
+      }
+    ],
+    virtualTourImages: [
+      {
+        url: String,
+        fileName: String,
+        uploadedAt: {
+          type: Date,
+          default: Date.now
+        }
+      }
+    ],
     status: {
       type: String,
       enum: ['available', 'reserved', 'booked'],
@@ -61,4 +81,3 @@ const propertySchema = new mongoose.Schema(
 );
 
 module.exports = mongoose.model('Property', propertySchema);
-

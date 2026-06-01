@@ -159,6 +159,74 @@ const getMyProperties = async (req, res) => {
   }
 };
 
+const addPropertyImages = async (req, res) => {
+  try {
+    if (!isValidId(req.params.id)) {
+      return res.status(400).json({ message: 'Invalid property id.' });
+    }
+
+    if (!req.files || req.files.length === 0) {
+      return res.status(400).json({ message: 'Please upload at least one image.' });
+    }
+
+    const property = await Property.findOne({ _id: req.params.id, owner: req.user._id });
+
+    if (!property) {
+      return res.status(404).json({ message: 'Property not found for this owner.' });
+    }
+
+    const images = req.files.map((file) => ({
+      url: `/uploads/property-images/${file.filename}`,
+      fileName: file.filename
+    }));
+
+    property.images.push(...images);
+    await property.save();
+
+    res.json({
+      message: 'Property images uploaded successfully.',
+      images: property.images,
+      property
+    });
+  } catch (error) {
+    sendError(res, error);
+  }
+};
+
+const addVirtualTourImages = async (req, res) => {
+  try {
+    if (!isValidId(req.params.id)) {
+      return res.status(400).json({ message: 'Invalid property id.' });
+    }
+
+    if (!req.files || req.files.length === 0) {
+      return res.status(400).json({ message: 'Please upload at least one tour image.' });
+    }
+
+    const property = await Property.findOne({ _id: req.params.id, owner: req.user._id });
+
+    if (!property) {
+      return res.status(404).json({ message: 'Property not found for this owner.' });
+    }
+
+    const tourImages = req.files.map((file) => ({
+      url: `/uploads/virtual-tour/${file.filename}`,
+      fileName: file.filename
+    }));
+
+    property.virtualTourImages.push(...tourImages);
+    await property.save();
+
+    res.json({
+      message: 'Virtual tour images uploaded successfully.',
+      virtualTourImages: property.virtualTourImages,
+      property
+    });
+  } catch (error) {
+    sendError(res, error);
+  }
+};
+
 const updateProperty = async (req, res) => {
   try {
     if (!isValidId(req.params.id)) {
@@ -216,6 +284,8 @@ module.exports = {
   getProperties,
   getPropertyById,
   getMyProperties,
+  addPropertyImages,
+  addVirtualTourImages,
   updateProperty,
   deleteProperty
 };
