@@ -30,7 +30,12 @@ const propertySchema = new mongoose.Schema(
     price: {
       type: Number,
       required: true,
-      min: 0
+      min: 100000
+    },
+    pricePeriod: {
+      type: String,
+      enum: ['week', 'month', 'year'],
+      default: 'month'
     },
     propertyType: {
       type: String,

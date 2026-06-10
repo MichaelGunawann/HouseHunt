@@ -144,11 +144,42 @@ const replySupportTicket = async (req, res) => {
   }
 };
 
+const userReplySupportTicket = async (req, res) => {
+  try {
+    const { userReply } = req.body;
+
+    if (!isValidId(req.params.id)) {
+      return res.status(400).json({ message: 'Invalid ticket id.' });
+    }
+
+    if (!userReply) {
+      return res.status(400).json({ message: 'Reply is required.' });
+    }
+
+    const ticket = await SupportTicket.findOneAndUpdate(
+      { _id: req.params.id, user: req.user._id },
+      { userReply, status: 'in_progress' },
+      { new: true, runValidators: true }
+    );
+
+    if (!ticket) {
+      return res.status(404).json({ message: 'Support ticket not found for this user.' });
+    }
+
+    res.json({
+      message: 'Support ticket reply sent.',
+      ticket
+    });
+  } catch (error) {
+    sendError(res, error);
+  }
+};
+
 module.exports = {
   createSupportTicket,
   getMySupportTickets,
   getAllSupportTickets,
   updateSupportTicketStatus,
-  replySupportTicket
+  replySupportTicket,
+  userReplySupportTicket
 };
-

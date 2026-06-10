@@ -74,13 +74,53 @@ Admin reply ticket
 Admin dashboard summary
 Admin booking overview
 
+Phase 6 Frontend core pages
+
+Status done
+
+Yang dibuat
+
+React frontend setup
+Login dan register page
+Guest hanya bisa lihat property list dan detail property
+Login dan register flow dari tombol atas
+Sidebar berubah sesuai role user
+Tab owner hanya untuk owner
+Tab admin hanya untuk admin
+Property list page
+Filter property
+Property detail page dari klik property card
+Owner create property form
+Owner edit property form
+Owner edit property page
+Owner delete property button
+Owner upload property images
+Owner upload virtual tour images
+Property image bisa dibuka full image
+Booking request form
+Owner booking list menampilkan tanggal booking
+Owner reject payment proof
+Payment proof upload form
+Support ticket page
+Admin reply dan resolve support ticket
+User reply support ticket
+Admin dashboard page
+
+Phase 7 Documentation and final preparation
+
+Status done
+
+Yang dibuat
+
+Project documentation
+Testing checklist
+Demo video script
+Final cleanup notes
+
 Next phase
 
 Rencana berikutnya
 
-Frontend core pages
-Login dan register page
-Property list page
-Owner property page
-Booking page
-Dokumentasi final
+Screenshot hasil testing
+Demo video
+Repo cleanup

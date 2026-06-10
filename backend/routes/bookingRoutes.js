@@ -9,7 +9,8 @@ const {
   approveBooking,
   rejectBooking,
   uploadPaymentProof: uploadPaymentProofController,
-  confirmPayment
+  confirmPayment,
+  rejectPayment
 } = require('../controllers/bookingController');
 
 const router = express.Router();
@@ -21,6 +22,6 @@ router.patch('/:id/approve', protect, allowRoles('owner'), requireApprovedOwner,
 router.patch('/:id/reject', protect, allowRoles('owner'), requireApprovedOwner, rejectBooking);
 router.post('/:id/payment-proof', protect, allowRoles('renter'), uploadPaymentProof, uploadPaymentProofController);
 router.patch('/:id/confirm-payment', protect, allowRoles('owner'), requireApprovedOwner, confirmPayment);
+router.patch('/:id/reject-payment', protect, allowRoles('owner'), requireApprovedOwner, rejectPayment);
 
 module.exports = router;
-

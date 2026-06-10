@@ -14,8 +14,6 @@ const supportTicketRoutes = require('./routes/supportTicketRoutes');
 const app = express();
 const PORT = process.env.PORT || 5000;
 
-connectDB();
-
 app.use(cors());
 app.use(express.json());
 app.use('/uploads', express.static(path.join(__dirname, 'uploads')));
@@ -40,6 +38,12 @@ app.use((err, req, res, next) => {
   res.status(500).json({ message: 'Server error.' });
 });
 
-app.listen(PORT, () => {
-  console.log(`HouseHunt backend running on port ${PORT}`);
-});
+const startServer = async () => {
+  await connectDB();
+
+  app.listen(PORT, () => {
+    console.log(`HouseHunt backend running on port ${PORT}`);
+  });
+};
+
+startServer();

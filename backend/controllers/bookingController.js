@@ -256,6 +256,37 @@ const confirmPayment = async (req, res) => {
   }
 };
 
+const rejectPayment = async (req, res) => {
+  try {
+    if (!isValidId(req.params.id)) {
+      return res.status(400).json({ message: 'Invalid booking id.' });
+    }
+
+    const booking = await Booking.findOne({ _id: req.params.id, owner: req.user._id });
+
+    if (!booking) {
+      return res.status(404).json({ message: 'Booking not found for this owner.' });
+    }
+
+    if (booking.status !== 'payment_submitted') {
+      return res.status(400).json({ message: 'Payment proof has not been submitted yet.' });
+    }
+
+    booking.status = 'approved';
+    booking.paymentStatus = 'rejected';
+    booking.ownerNote = 'Payment proof rejected.';
+
+    await booking.save();
+
+    res.json({
+      message: 'Payment proof rejected.',
+      booking
+    });
+  } catch (error) {
+    sendError(res, error);
+  }
+};
+
 module.exports = {
   createBooking,
   getMyBookings,
@@ -263,5 +294,6 @@ module.exports = {
   approveBooking,
   rejectBooking,
   uploadPaymentProof,
-  confirmPayment
+  confirmPayment,
+  rejectPayment
 };

@@ -1,4 +1,5 @@
 const mongoose = require('mongoose');
+const Booking = require('../models/Booking');
 const Property = require('../models/Property');
 
 const isValidId = (id) => mongoose.Types.ObjectId.isValid(id);
@@ -6,6 +7,12 @@ const isValidId = (id) => mongoose.Types.ObjectId.isValid(id);
 const hasInvalidNumber = (data, fields) => {
   return fields.some((field) => data[field] !== undefined && Number.isNaN(data[field]));
 };
+
+const hasInvalidRupiahPrice = (price) => {
+  return price !== undefined && (!Number.isInteger(price) || price < 100000 || price % 100000 !== 0);
+};
+
+const validPricePeriods = ['week', 'month', 'year'];
 
 const sendError = (res, error) => {
   if (error.name === 'ValidationError' || error.name === 'CastError') {
@@ -23,11 +30,11 @@ const cleanPropertyData = (body = {}) => {
     'address',
     'city',
     'price',
+    'pricePeriod',
     'propertyType',
     'bedrooms',
     'bathrooms',
-    'amenities',
-    'status'
+    'amenities'
   ];
 
   fields.forEach((field) => {
@@ -69,6 +76,10 @@ const createProperty = async (req, res) => {
       return res.status(400).json({ message: 'Price, bedrooms, and bathrooms must be numbers.' });
     }
 
+    if (hasInvalidRupiahPrice(data.price)) {
+      return res.status(400).json({ message: 'Price must be at least 100000 and in multiples of 100000.' });
+    }
+
     const property = await Property.create({
       ...data,
       owner: req.user._id
@@ -85,7 +96,7 @@ const createProperty = async (req, res) => {
 
 const getProperties = async (req, res) => {
   try {
-    const { city, minPrice, maxPrice, propertyType } = req.query;
+    const { city, minPrice, maxPrice, pricePeriod, propertyType } = req.query;
     const filter = { status: 'available' };
 
     if (city) {
@@ -94,6 +105,14 @@ const getProperties = async (req, res) => {
 
     if (propertyType) {
       filter.propertyType = propertyType;
+    }
+
+    if (pricePeriod) {
+      if (!validPricePeriods.includes(pricePeriod)) {
+        return res.status(400).json({ message: 'Price period must be week, month, or year.' });
+      }
+
+      filter.pricePeriod = pricePeriod;
     }
 
     if (minPrice || maxPrice) {
@@ -239,6 +258,10 @@ const updateProperty = async (req, res) => {
       return res.status(400).json({ message: 'Price, bedrooms, and bathrooms must be numbers.' });
     }
 
+    if (hasInvalidRupiahPrice(data.price)) {
+      return res.status(400).json({ message: 'Price must be at least 100000 and in multiples of 100000.' });
+    }
+
     const property = await Property.findOneAndUpdate(
       { _id: req.params.id, owner: req.user._id },
       data,
@@ -264,7 +287,7 @@ const deleteProperty = async (req, res) => {
       return res.status(400).json({ message: 'Invalid property id.' });
     }
 
-    const property = await Property.findOneAndDelete({
+    const property = await Property.findOne({
       _id: req.params.id,
       owner: req.user._id
     });
@@ -272,6 +295,17 @@ const deleteProperty = async (req, res) => {
     if (!property) {
       return res.status(404).json({ message: 'Property not found for this owner.' });
     }
+
+    const activeBooking = await Booking.exists({
+      property: property._id,
+      status: { $in: ['pending', 'approved', 'payment_submitted', 'booked'] }
+    });
+
+    if (activeBooking) {
+      return res.status(400).json({ message: 'Property cannot be deleted while it has active bookings.' });
+    }
+
+    await Property.deleteOne({ _id: property._id });
 
     res.json({ message: 'Property deleted successfully.' });
   } catch (error) {

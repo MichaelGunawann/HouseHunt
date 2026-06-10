@@ -51,6 +51,38 @@ Admin bisa reply ticket
 Admin dashboard summary
 Admin booking overview
 
+Day 6
+
+Frontend React sederhana
+Login dan register page
+Guest hanya bisa lihat property list dan property detail
+Tombol login dan register muncul sebelum user login
+Sidebar berubah sesuai role user
+Tab owner hanya muncul untuk owner
+Tab admin hanya muncul untuk admin
+Property list dan filter
+Property bisa diklik untuk lihat detail
+Owner create property
+Owner edit dan delete property
+Owner edit property di page terpisah
+Upload property images dan virtual tour dari frontend
+Gambar property bisa dibuka full image
+Booking request page
+Owner bisa lihat tanggal booking
+Owner bisa reject payment proof
+Payment proof upload dari frontend
+Support ticket page
+Admin bisa reply dan resolve ticket
+User bisa reply support ticket
+Admin dashboard page
+
+Day 7
+
+Project documentation
+Testing checklist
+Demo video script
+Final cleanup
+
 Cara jalanin backend
 
 Dari folder utama jalankan perintah ini
@@ -65,3 +97,13 @@ Email admin@househunt.local
 Password Admin12345
 
 Detail route ada di backend README.
+
+Dokumentasi tambahan ada di folder docs.
+
+Cara jalanin frontend
+
+Buka terminal lain lalu jalankan perintah ini
+
+npm run frontend
+
+Frontend jalan di localhost 5173.

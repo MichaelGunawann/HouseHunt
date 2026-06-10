@@ -31,10 +31,14 @@ const supportTicketSchema = new mongoose.Schema(
       type: String,
       trim: true,
       default: ''
+    },
+    userReply: {
+      type: String,
+      trim: true,
+      default: ''
     }
   },
   { timestamps: true }
 );
 
 module.exports = mongoose.model('SupportTicket', supportTicketSchema);
-
